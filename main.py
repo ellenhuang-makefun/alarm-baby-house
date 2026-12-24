@@ -1,14 +1,24 @@
-import os
+"""One-line alarm excuse entry, assembled from parts."""
 
-parts = []
-parts.append("Sorry, the baby finally ")
-parts.append("fell asleep at 5:50. ")
-parts.append("At 6:30, we both knew ")
-parts.append("who runs this house.")
+PARTS = [
+    "Sorry, ",
+    "your ex texted ",
+    "'u up?' ",
+    "at 2:17 a.m. ",
+    "and you replied ",
+    "in 40 seconds. ",
+    "At 6:30, ",
+    "I knew ",
+    "where I ranked.",
+]
 
-entry = "".join(parts)
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(entry)
-print(entry)
+def main() -> None:
+    entry = "".join(PARTS)
+    assert 1 <= len(entry) <= 160
+    with open("entry.txt", "w", encoding="utf-8", newline="") as fh:
+        fh.write(entry)
+    print(len(entry))
+
+
+if __name__ == "__main__":
+    main()
